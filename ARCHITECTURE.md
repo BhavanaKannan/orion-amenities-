@@ -6,7 +6,7 @@
 
 ## 1. What we are building
 
-**Orion Amenities** is a simple web app for apartment residents. They can log in, see a dashboard, book bike or car parking, order food, raise grievances, pay, and manage their profile. Admins manage everything.
+**Orion Amenities** is a simple internal web app for **our company's employees**. Employees can log in, see a dashboard, book bike or car parking at the office, order food from the office cafeteria, raise workplace grievances, pay, and manage their profile. Admins (facilities / HR / office administration) manage everything.
 
 **Keep it simple:**
 
@@ -40,7 +40,7 @@
 
 ```mermaid
 flowchart LR
-    user["👤 Resident / Admin"]
+    user["👤 Employee / Admin"]
     subgraph browser["Browser"]
         html["HTML pages<br/>+ styles.css"]
         js["Page JS files<br/>(fetch API)"]
@@ -145,10 +145,8 @@ orion-amenities/
 │   ├── food-items.json  food-orders.json
 │   └── payments.json  grievances.json
 │
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── STYLE_GUIDE.md
-│   └── prompts/
+├── ARCHITECTURE.md                # this file
+├── STYLE_GUIDE.md                 # colours, fonts, logo and common elements
 ├── .gitignore
 └── README.md
 ```
@@ -346,7 +344,7 @@ erDiagram
 
 | File | Module | Fields |
 |------|--------|--------|
-| `users.json` | Register + Profile | `id`, `name`, `email`, `phone`, `flatNumber`, `password` (hashed), `role` (`USER` / `ADMIN`), `status` (`ACTIVE` / `INACTIVE`), `createdAt` |
+| `users.json` | Register + Profile | `id`, `employeeId` (e.g. `ORN1024`, unique), `name`, `email` (company email, unique), `phone`, `department`, `password` (hashed), `role` (`USER` / `ADMIN`), `status` (`ACTIVE` / `INACTIVE`), `createdAt` |
 | `bike-slots.json` | Bike Parking | `id`, `code` (`B-001`), `isActive`, `createdAt` |
 | `bike-bookings.json` | Bike Parking | `id`, `userId`, `slotId`, `vehicleNumber`, `date`, `startTime`, `endTime`, `amount`, `status`, `paymentId`, `createdAt` |
 | `car-slots.json` | Car Parking | `id`, `code` (`C-001`), `isActive`, `createdAt` |
@@ -497,9 +495,9 @@ Every endpoint below follows §5.6. "Login" means the `x-user-id` header is requ
 **Users (Register + Profile)** — prefix `/api/users`
 | Method | Path | Access | Body | Returns (`data`) |
 |--------|------|--------|------|------------------|
-| POST | `/api/users` | anyone | `{ name, email, phone, flatNumber, password }` | new user |
+| POST | `/api/users` | anyone | `{ employeeId, name, email, phone, department, password }` | new user |
 | GET | `/api/users/me` | login | — | my profile |
-| PATCH | `/api/users/me` | login | `{ name?, phone?, flatNumber? }` | updated profile |
+| PATCH | `/api/users/me` | login | `{ name?, phone?, department? }` | updated profile |
 | GET | `/api/users` | admin | — | all users |
 | PATCH | `/api/users/:id/status` | admin | `{ status: "ACTIVE" \| "INACTIVE" }` | updated user |
 
@@ -676,7 +674,7 @@ npm start          # opens the app at http://localhost:3000
 }
 ```
 
-Sample logins (in `data/users.json`): `admin@orion.test` / `Admin@123` and `resident@orion.test` / `Resident@123`.
+Sample logins (in `data/users.json`): `admin@orion.test` / `Admin@123` and `employee@orion.test` / `Employee@123`.
 
 ---
 
