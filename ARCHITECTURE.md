@@ -1,4 +1,4 @@
-# Orion Amenities — Architecture (Simple)
+# O/ Park-N-Chow — Architecture (Simple)
 
 > **Version:** 2.0 · **Styling rules:** [STYLE_GUIDE.md](./STYLE_GUIDE.md)
 
@@ -6,7 +6,7 @@
 
 ## 1. What we are building
 
-**Orion Amenities** is a simple internal web app for **our company's employees**. Employees can log in, see a dashboard, book bike or car parking at the office, order food from the office cafeteria, raise workplace grievances, pay, and manage their profile. Admins (facilities / HR / office administration) manage everything.
+**O/ Park-N-Chow** is a simple internal web app for **our company's employees**. Employees can log in, see a dashboard, book bike or car parking at the office, order food from the office cafeteria, raise workplace grievances, pay, and manage their profile. Admins (facilities / HR / office administration) manage everything.
 
 **Keep it simple:**
 
@@ -97,7 +97,7 @@ flowchart LR
 ## 4. Folder Structure
 
 ```
-orion-amenities/
+orion-amenities-/                  # repository (app: O/ Park-N-Chow)
 ├── frontend/                      # everything the browser loads
 │   ├── index.html                 # Login page
 │   ├── pages/
@@ -123,7 +123,9 @@ orion-amenities/
 │   │   └── payment.js  grievance.js  admin.js
 │   └── assets/
 │       ├── images/
-│       ├── logos/                 # approved Orion logo files (black + white only)
+│       ├── logos/                 # approved O/ logo files only (see STYLE_GUIDE.md §5)
+│       │   ├── oi-logo-black.png  # for light sections
+│       │   └── oi-logo-white.png  # for dark sections (to be added)
 │       └── fonts/                 # Circular Std + Playfair web fonts (licensed files)
 │
 ├── backend/
@@ -165,7 +167,7 @@ Every HTML page follows the same pattern:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food · Orion Amenities</title>
+  <title>Food · O/ Park-N-Chow</title>
   <link rel="stylesheet" href="../css/styles.css" />   <!-- always first -->
   <link rel="stylesheet" href="../css/food.css" />     <!-- optional, your own -->
 </head>
@@ -667,7 +669,7 @@ npm start          # opens the app at http://localhost:3000
 
 ```json
 {
-  "name": "orion-amenities-backend",
+  "name": "park-n-chow-backend",
   "type": "module",
   "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
   "dependencies": { "express": "^4.21.0" }

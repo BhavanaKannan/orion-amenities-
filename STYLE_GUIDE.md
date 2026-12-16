@@ -1,4 +1,4 @@
-# Orion Amenities — Style Guide
+# O/ Park-N-Chow — Style Guide
 
 > **Version:** 3.0 — aligned with the Orion Innovation brand
 > Use this file as the **checkpoint** for colours, fonts, logo use and common elements. You design your own page layout, but every page must use the values and classes below, so the whole app looks like one Orion product.
@@ -163,28 +163,66 @@ This is a **website/web app**, so the brand rule is **Circular Std**.
 
 ---
 
-## 5. Logo & Tagline
+## 5. App Name, Logo & Tagline
+
+### 5.1 App name
+
+| Where | Write it as |
+|-------|-------------|
+| Full name | **O/ Park-N-Chow** |
+| On screen (header, login page) | The **O/ logo image** followed by the text **Park-N-Chow** (see §5.3) |
+| Plain text (page `<title>`, emails, documents) | `O/ Park-N-Chow`, e.g. `<title>Food · O/ Park-N-Chow</title>` |
+| Code, file and folder names | `park-n-chow` (kebab-case), e.g. `park-n-chow-backend` |
+
+- Always write **Park-N-Chow** with capital P, N and C, joined by hyphens. Never "Park n Chow", "ParkNChow" or "PARK-N-CHOW".
+- On screen, never type "O/" as text next to the logo image; the image *is* the "O/".
+
+### 5.2 Logo files
+
+| File | Location | Use on |
+|------|----------|--------|
+| `oi-logo-black.png` (150 × 93 px, transparent) | `frontend/assets/logos/` | **Light** sections (white backgrounds) |
+| `oi-logo-white.png` *(to be added)* | `frontend/assets/logos/` | **Dark** sections (black backgrounds) |
+
+> Until `oi-logo-white.png` is added, dark sections may use the black file with the `.brand-logo-on-dark` class, which turns it pure white (`filter: brightness(0) invert(1)`). Replace it with the official white file as soon as it is available.
+
+### 5.3 Logo rules
 
 | Rule | Detail |
 |------|--------|
-| The logo | The "O/" mark + "Orion Innovation" wordmark. Use **only** the approved files in `frontend/assets/logos/` (`orion-logo-black.svg`, `orion-logo-white.svg`). |
-| ® symbol | Must **always** stay attached. Never retype or recreate the logo. |
+| Approved files only | Use only the files in `frontend/assets/logos/`. Never redraw, retype or screenshot the logo. |
 | Colours | **Black on light, white on dark.** These are the only two approved versions. |
-| Clear space | Empty space around the logo equal to the height of the capital "I" in the wordmark (keep text, buttons and edges outside it). |
-| Minimum size | **70px wide** on screen. |
-| Don'ts | Don't recolour it (no gradient or blue logo), stretch or squash it, add shadows/glows/effects, crowd it, rotate it, place it on a busy background, or use the "O/" mark alone (except in approved pre-made artwork). |
-| App name | Write "Amenities" as normal text (Circular, `--font-size-h3`) **next to** the logo, outside its clear space. Never merge it into the logo. |
+| Minimum size | **70px wide** on screen (`.brand-logo`). |
+| Clear space | Keep empty space around the logo; nothing (text, buttons, edges) may come closer than `--space-md` (16px). |
+| Don'ts | Don't recolour it (no gradient, blue or other colours), stretch or squash it, add shadows/glows/effects, crowd it, rotate it, or place it on a busy background or the gradient. |
+| App name text | "Park-N-Chow" sits **to the right** of the logo in Circular Std, weight 700, `--font-size-h3`, colour `--text`, separated by the clear space. Never merge the text into the image. |
 | Where | Top-left of the app header; centred above the login and register forms. |
 
+> **Brand check:** the Orion brand rules say the "O/" mark should not be used alone except in approved pre-made artwork. Because our app name uses the "O/" mark, confirm this usage with the brand/marketing team before the app is shared widely.
+
+### 5.4 Code
+
 ```html
-<a href="dashboard.html" class="brand">
-  <img src="../assets/logos/orion-logo-black.svg" alt="Orion Innovation" class="brand-logo" />
-  <span class="brand-app-name">Amenities</span>
+<!-- Light section (default) -->
+<a href="dashboard.html" class="brand" aria-label="O/ Park-N-Chow home">
+  <img src="../assets/logos/oi-logo-black.png" alt="O/" class="brand-logo" />
+  <span class="brand-app-name">Park-N-Chow</span>
 </a>
-<!-- on a .theme-dark section use orion-logo-white.svg -->
+
+<!-- Dark section -->
+<section class="theme-dark">
+  <a href="dashboard.html" class="brand" aria-label="O/ Park-N-Chow home">
+    <img src="../assets/logos/oi-logo-black.png" alt="O/" class="brand-logo brand-logo-on-dark" />
+    <span class="brand-app-name">Park-N-Chow</span>
+  </a>
+</section>
 ```
 
-**Tagline:** *Envision what's next. Build what matters.* Use it on the login page (below the logo) and in the footer. Write it exactly as shown, and never change the words.
+(From `index.html`, which sits at the root of `frontend/`, the path is `assets/logos/oi-logo-black.png`.)
+
+### 5.5 Tagline
+
+*Envision what's next. Build what matters.* Use it on the login page (below the app name) and in the footer. Write it exactly as shown, and never change the words.
 
 ---
 
@@ -401,8 +439,9 @@ a { color: var(--link); }
 
 /* ===== Brand ===== */
 .brand { display: inline-flex; align-items: center; gap: var(--space-md); text-decoration: none; color: var(--text); }
-.brand-logo { min-width: 70px; height: 32px; }
-.brand-app-name { font-size: var(--font-size-h3); font-weight: 500; }
+.brand-logo { width: 70px; height: auto; }
+.brand-logo-on-dark { filter: brightness(0) invert(1); } /* temporary until oi-logo-white.png is added */
+.brand-app-name { font-size: var(--font-size-h3); font-weight: 700; }
 .tagline { color: var(--text-muted); font-size: var(--font-size-label); }
 .gradient-bar { height: 4px; background: var(--gradient-primary); border: 0; }
 
